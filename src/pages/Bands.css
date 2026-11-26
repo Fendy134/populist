@@ -1,0 +1,132 @@
+/* MATERNAL DISASTER RED BANDS PAGE */
+.bands-page {
+  padding-top: 24px;
+  padding-bottom: 80px;
+}
+
+.bands-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+  opacity: 0.9;
+}
+
+.bands-subtitle {
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 650px;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.bands-full-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.band-profile-card {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition);
+}
+
+.band-profile-card:hover {
+  transform: translateY(-4px);
+  border-color: #FFFFFF;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.band-profile-img {
+  position: relative;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  background: #000000;
+}
+
+.band-profile-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.band-profile-card:hover .band-profile-img img {
+  transform: scale(1.06);
+}
+
+.band-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.band-profile-card:hover .band-overlay {
+  opacity: 1;
+}
+
+.band-profile-info {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.band-profile-info h2 {
+  font-size: 22px;
+  margin-bottom: 6px;
+  letter-spacing: 1px;
+}
+
+.band-profile-info p {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 12px;
+  line-height: 1.6;
+  margin-bottom: 18px;
+  flex: 1;
+}
+
+.band-profile-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: 12px;
+}
+
+.explore-band-link {
+  font-size: 11px;
+  font-weight: 800;
+  color: #FFFFFF;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.explore-band-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 1024px) {
+  .bands-full-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .bands-full-grid {
+    grid-template-columns: 1fr;
+  }
+}

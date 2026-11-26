@@ -1,0 +1,129 @@
+/* MATERNAL DISASTER RED PROFILE */
+.profile-page {
+  padding-top: 24px;
+  padding-bottom: 80px;
+}
+
+.profile-subtitle {
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.profile-sidebar {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.profile-user-card {
+  padding: 28px 18px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.profile-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+}
+
+.profile-user-card h3 {
+  font-size: 18px;
+  margin-bottom: 2px;
+}
+
+.profile-email {
+  display: block;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 10px;
+}
+
+.profile-role-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  border-radius: 2px;
+  background: #FFFFFF;
+  color: var(--maternal-red);
+  letter-spacing: 1px;
+}
+
+.profile-nav-links {
+  padding: 8px 0;
+}
+
+.profile-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.profile-nav-link:hover {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.profile-nav-link.active {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.15);
+  border-left: 3px solid #FFFFFF;
+}
+
+.profile-content-card {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-sm);
+  padding: 28px;
+}
+
+.profile-content-card h2 {
+  font-size: 20px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.input-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-with-icon svg {
+  position: absolute;
+  left: 14px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.input-with-icon .form-input {
+  padding-left: 42px;
+}
+
+@media (max-width: 768px) {
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+}

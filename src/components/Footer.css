@@ -1,0 +1,154 @@
+.footer {
+  background: #0A0A0A;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 56px 0 24px;
+  color: #FFFFFF;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.3fr 1fr;
+  gap: 32px;
+  margin-bottom: 40px;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--font-heading);
+  font-size: 24px;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+  color: #FFFFFF;
+}
+
+.logo-merch {
+  color: var(--maternal-red-light);
+  font-size: 18px;
+}
+
+.footer-tagline {
+  color: #AAAAAA;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+.footer-social {
+  display: flex;
+  gap: 10px;
+}
+
+.footer-social .social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.05);
+  transition: var(--transition);
+}
+
+.footer-social .social-btn:hover {
+  transform: translateY(-2px);
+  border-color: #FFFFFF;
+  background: #FFFFFF;
+  color: #000000;
+}
+
+.footer-social .social-btn.whatsapp:hover {
+  background: #25D366;
+  border-color: #25D366;
+  color: #FFFFFF;
+}
+
+.footer-social .social-btn.shopee:hover {
+  background: #EE4D2D;
+  border-color: #EE4D2D;
+  color: #FFFFFF;
+}
+
+.footer-social .social-btn.instagram:hover {
+  background: #E1306C;
+  border-color: #E1306C;
+  color: #FFFFFF;
+}
+
+.footer-social .social-btn.tiktok:hover {
+  background: #000000;
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+}
+
+.footer-links h4 {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+  color: #FFFFFF;
+}
+
+.footer-links a {
+  display: block;
+  font-size: 12px;
+  color: #AAAAAA;
+  margin-bottom: 8px;
+  transition: var(--transition);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+.footer-links .highlight-link {
+  font-weight: 600;
+  color: #CCCCCC;
+}
+
+.footer-links .shopee-text:hover {
+  color: #EE4D2D !important;
+}
+
+.footer-links .wa-text:hover {
+  color: #25D366 !important;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #888888;
+}
+
+@media (max-width: 960px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 540px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+}

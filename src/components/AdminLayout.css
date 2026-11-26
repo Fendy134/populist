@@ -1,0 +1,105 @@
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+  padding-top: 0;
+}
+
+.admin-sidebar {
+  width: 260px;
+  background: var(--charcoal);
+  border-right: 1px solid var(--border-color);
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  overflow-y: auto;
+  z-index: 50;
+}
+
+.admin-sidebar-header {
+  padding: 24px 20px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.back-to-store {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--secondary-gray);
+  background: transparent;
+  margin-bottom: 16px;
+  transition: var(--transition);
+}
+
+.back-to-store:hover { color: var(--off-white); }
+
+.admin-sidebar-header h2 { font-size: 20px; letter-spacing: 2px; }
+
+.admin-user {
+  font-size: 13px;
+  color: var(--secondary-gray);
+  margin-top: 4px;
+}
+
+.admin-nav { padding: 12px 0; }
+
+.admin-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  font-size: 14px;
+  color: var(--secondary-gray);
+  transition: var(--transition);
+  border-left: 3px solid transparent;
+}
+
+.admin-nav-item:hover {
+  color: var(--off-white);
+  background: rgba(255,255,255,0.03);
+}
+
+.admin-nav-item.active {
+  color: var(--signal-red);
+  background: rgba(229, 57, 53, 0.08);
+  border-left-color: var(--signal-red);
+}
+
+.admin-main {
+  flex: 1;
+  margin-left: 260px;
+  padding: 32px;
+  min-height: 100vh;
+}
+
+@media (max-width: 768px) {
+  .admin-sidebar {
+    width: 100%;
+    position: relative;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .admin-nav {
+    display: flex;
+    overflow-x: auto;
+    padding: 0;
+  }
+
+  .admin-nav-item {
+    flex-shrink: 0;
+    padding: 12px 16px;
+    border-left: none;
+    border-bottom: 3px solid transparent;
+    font-size: 12px;
+  }
+
+  .admin-nav-item.active {
+    border-bottom-color: var(--signal-red);
+    border-left-color: transparent;
+  }
+
+  .admin-layout { flex-direction: column; }
+  .admin-main { margin-left: 0; padding: 20px; }
+}

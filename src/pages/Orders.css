@@ -1,0 +1,144 @@
+/* MATERNAL DISASTER RED ORDERS */
+.orders-page {
+  padding-top: 24px;
+  padding-bottom: 80px;
+}
+
+.orders-subtitle {
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.order-card {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.order-card:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.order-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: rgba(0, 0, 0, 0.3);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.order-num {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  letter-spacing: 1px;
+  color: #FFFFFF;
+  margin-right: 14px;
+}
+
+.order-date {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.order-items-preview {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.order-item-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.order-item-row img {
+  width: 48px;
+  height: 48px;
+  background: #FFFFFF;
+  object-fit: contain;
+  padding: 2px;
+}
+
+.order-item-info {
+  flex: 1;
+}
+
+.order-item-info h4 {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.order-item-info span {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.order-item-subtotal {
+  font-size: 13px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.order-footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  background: rgba(0, 0, 0, 0.2);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.order-total-block span {
+  font-size: 10px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  display: block;
+}
+
+.order-total-block strong {
+  font-size: 17px;
+  color: #FFFFFF;
+}
+
+.order-actions {
+  display: flex;
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .order-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .order-footer-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .order-actions {
+    width: 100%;
+  }
+
+  .order-actions a {
+    width: 100%;
+    text-align: center;
+  }
+}
