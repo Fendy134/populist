@@ -1,0 +1,234 @@
+/* MODAL SYARAT & KETENTUAN PROMO (NATIVE <dialog>) */
+.promo-modal {
+  margin: auto;
+  padding: 0;
+  width: min(640px, calc(100vw - 32px));
+  max-height: 88vh;
+  background: #0d110e;
+  color: #FFFFFF;
+  border: 1px solid #1d4d2c;
+  border-radius: var(--radius-md);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+}
+
+/* Scope display hanya ketika dialog terbuka agar tidak menimpa state tertutup */
+.promo-modal[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Mencegah scroll halaman di belakang modal saat digulir di dalam dialog atau backdrop */
+.promo-modal:modal {
+  overscroll-behavior: contain;
+}
+
+.promo-modal::backdrop {
+  background: rgba(0, 0, 0, 0.78);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.promo-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 24px 18px;
+  background: linear-gradient(135deg, rgba(29, 77, 44, 0.35) 0%, rgba(13, 17, 14, 0.98) 65%);
+  border-bottom: 1px solid rgba(47, 191, 91, 0.25);
+  flex-shrink: 0;
+}
+
+.promo-modal-heading-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.promo-modal-badge {
+  display: inline-block;
+  align-self: flex-start;
+  background: #2fbf5b;
+  color: #07140b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 2px;
+}
+
+.promo-modal-title {
+  font-family: var(--font-heading);
+  font-size: clamp(24px, 3.6vw, 32px);
+  line-height: 1.05;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.promo-modal-close {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.promo-modal-close:hover {
+  background: #2fbf5b;
+  color: #07140b;
+  border-color: #2fbf5b;
+}
+
+.promo-modal-close:focus-visible {
+  outline: 2px solid #2fbf5b;
+  outline-offset: 2px;
+}
+
+.promo-modal-body {
+  padding: 22px 24px 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.promo-modal-section-title {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  letter-spacing: 1.5px;
+  color: #2fbf5b;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+/* 3 kotak sejajar: CARA DAPETINNYA */
+.promo-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.promo-step-card {
+  background: rgba(29, 77, 44, 0.16);
+  border: 1px solid #1d4d2c;
+  border-radius: var(--radius-sm);
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.promo-step-marker {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  line-height: 1;
+  color: #2fbf5b;
+  letter-spacing: 1px;
+}
+
+.promo-step-text {
+  font-size: 13px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.92);
+  margin: 0;
+}
+
+/* Daftar ketentuan bernomor */
+.promo-terms-list {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.promo-terms-list li {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.88);
+  padding-left: 4px;
+}
+
+.promo-terms-list li::marker {
+  color: #2fbf5b;
+  font-weight: 700;
+}
+
+/* Tombol CTA penuh di bawah daftar */
+.promo-modal-actions {
+  padding-top: 4px;
+}
+
+.promo-shop-btn {
+  width: 100%;
+  padding: 15px 20px;
+  background: #2fbf5b;
+  color: #07140b;
+  border: 1px solid #2fbf5b;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-heading);
+  font-size: 17px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.promo-shop-btn:hover {
+  background: #3cd46a;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(47, 191, 91, 0.28);
+}
+
+.promo-shop-btn:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .promo-modal {
+    width: calc(100vw - 24px);
+    max-height: 88vh;
+  }
+
+  .promo-modal-header {
+    padding: 18px 18px 14px;
+  }
+
+  .promo-modal-body {
+    padding: 18px;
+    gap: 18px;
+  }
+
+  .promo-steps-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .promo-step-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .promo-step-marker {
+    min-width: 34px;
+    text-align: center;
+  }
+
+  .promo-terms-list li {
+    font-size: 13px;
+  }
+}

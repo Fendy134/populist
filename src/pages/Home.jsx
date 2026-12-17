@@ -1,10 +1,11 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Flame, Disc, ShieldCheck, Truck } from 'lucide-react';
 import { productService } from '../services/productService';
 import ProductCard from '../components/ProductCard';
+import PromoBannerCard from '../components/PromoBannerCard';
+import PromoTermsModal from '../components/PromoTermsModal';
 import sajakUsangImg from '../assets/featured-sajak-usang.jpg';
-import preorderImg from '../assets/featured-preorder.jpg';
 import './Home.css';
 
 export default function Home() {
@@ -12,6 +13,8 @@ export default function Home() {
   const [categories, setCategories] = useState([]);
   const [bands, setBands] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [promoModalOpen, setPromoModalOpen] = useState(false);
+  const promoCardRef = useRef(null);
 
   useEffect(() => {
     async function loadData() {
@@ -82,16 +85,11 @@ export default function Home() {
             </div>
           </Link>
 
-          {/* TILE 2: POPULIST PRE-ORDER EXCLUSIVE (DI ATAS) */}
-          <Link to="/shop" className="mosaic-tile tile-lookbook tile-preorder">
-            <img 
-              src={preorderImg} 
-              alt="Populist Merch Pre-Order" 
-            />
-            <div className="tile-overlay-tag">
-              <span>PRE-ORDER EXCLUSIVE</span>
-            </div>
-          </Link>
+          {/* TILE 2: KARTU PENGUMUMAN PROMO LOYALTY REWARD */}
+          <PromoBannerCard
+            ref={promoCardRef}
+            onClick={() => setPromoModalOpen(true)}
+          />
 
           {/* TILE 3: THE CLOVES & THE TOBACCO - SAJAK USANG */}
           <Link to="/shop?band=the-cloves-and-the-tobacco" className="mosaic-tile tile-band">
@@ -158,6 +156,13 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      {/* MODAL SYARAT & KETENTUAN PROMO */}
+      <PromoTermsModal
+        isOpen={promoModalOpen}
+        onClose={() => setPromoModalOpen(false)}
+        triggerRef={promoCardRef}
+      />
     </div>
   );
 }

@@ -188,15 +188,30 @@ export const FALLBACK_PRODUCTS = [
   }
 ];
 
+function filterFallbackProducts({ category, band, search, sort } = {}) {
+  let filtered = [...FALLBACK_PRODUCTS];
+  if (category) filtered = filtered.filter(p => p.categories?.slug === category);
+  if (band) filtered = filtered.filter(p => p.bands?.slug === band);
+  if (search) filtered = filtered.filter(p => p.name.toLowerCase().includes(search.toLowerCase()));
+
+  if (sort === 'price_asc') filtered.sort((a, b) => (a.price || 0) - (b.price || 0));
+  else if (sort === 'price_desc') filtered.sort((a, b) => (b.price || 0) - (a.price || 0));
+
+  return { data: filtered, error: null, count: filtered.length, totalPages: filtered.length > 0 ? 1 : 0 };
+}
+
 export const productService = {
   async getAll({ category, band, search, sort, page = 1, limit = 12 } = {}) {
     try {
+      const bandJoin = band ? 'bands!inner (id, name, slug)' : 'bands (id, name, slug)';
+      const categoryJoin = category ? 'categories!inner (id, name, slug)' : 'categories (id, name, slug)';
+
       let query = supabase
         .from('products')
         .select(`
           *,
-          bands (id, name, slug),
-          categories (id, name, slug),
+          ${bandJoin},
+          ${categoryJoin},
           product_variants (id, size, stock, sku)
         `, { count: 'exact' })
         .eq('is_active', true);
@@ -214,16 +229,18 @@ export const productService = {
       query = query.range(from, from + limit - 1);
 
       const { data, error, count } = await query;
-      if (error || !data || data.length === 0) {
-        // Fallback filter
-        let filtered = [...FALLBACK_PRODUCTS];
-        if (band) filtered = filtered.filter(p => p.bands?.slug === band);
-        if (search) filtered = filtered.filter(p => p.name.toLowerCase().includes(search.toLowerCase()));
-        return { data: filtered, error: null, count: filtered.length, totalPages: 1 };
+      if (error || !data) {
+        return filterFallbackProducts({ category, band, search, sort });
       }
-      return { data, error, count, totalPages: Math.ceil((count || 0) / limit) };
+
+      // Gunakan fallback hanya jika database benar-benar kosong (tanpa filter aktif)
+      if (data.length === 0 && !category && !band && !search) {
+        return filterFallbackProducts({ category, band, search, sort });
+      }
+
+      return { data, error: null, count, totalPages: Math.ceil((count || 0) / limit) };
     } catch {
-      return { data: FALLBACK_PRODUCTS, error: null, count: FALLBACK_PRODUCTS.length, totalPages: 1 };
+      return filterFallbackProducts({ category, band, search, sort });
     }
   },
 
